@@ -1,0 +1,49 @@
+[project]
+name = "temporal-traffic-light"
+version = "0.1.0"
+description = "Control a Waveshare traffic-light relay through Temporal Standalone Activities"
+readme = "README.md"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "certifi>=2026.0.0",
+    "fastapi>=0.116.0",
+    "python-dotenv>=1.1.0,<2",
+    "temporalio>=1.23.0,<2",
+    "uvicorn>=0.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "mypy>=1.17.0",
+    "pytest>=8.4.0",
+    "pytest-asyncio>=1.1.0",
+    "ruff>=0.12.0",
+]
+
+[project.scripts]
+traffic-light-web = "traffic_light.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/traffic_light"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+asyncio_mode = "auto"

@@ -1,0 +1,21 @@
+[Unit]
+Description=Temporal Traffic Light Monitor and GPIO Worker
+Documentation=https://github.com/temporalio/sdk-python
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_PI_USER
+Group=YOUR_PI_USER
+WorkingDirectory=/home/YOUR_PI_USER/traffic-light
+EnvironmentFile=/home/YOUR_PI_USER/traffic-light/.env
+ExecStart=/home/YOUR_PI_USER/traffic-light/.venv/bin/traffic-light-web
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=15
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11140f">
+    <title>Temporal Traffic Light</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <h1>Traffic Light Control</h1>
+        </div>
+        <button class="refresh-button" id="refresh" type="button">Refresh state</button>
+      </header>
+
+      <section class="listener-panel" aria-labelledby="listener-title">
+        <div class="listener-heading">
+          <div>
+            <p class="mode-label" id="mode-label">Monitoring mode</p>
+            <h2 id="listener-title">Workflow monitor</h2>
+            <p class="namespace-line">Temporal namespace: <strong id="namespace-name">Loading…</strong></p>
+          </div>
+          <div class="listener-actions">
+            <button class="clear-button" id="clear-terminal" type="button" disabled>
+              Clear recent results
+            </button>
+            <button class="listen-button" id="listen-toggle" type="button">
+              Switch to manual
+            </button>
+          </div>
+        </div>
+        <div class="listener-stats" id="listener-stats" aria-label="Workflow status counts">
+          <div><strong id="healthy-count">0</strong><span>Healthy</span></div>
+          <div><strong id="retrying-count">0</strong><span>Retrying</span></div>
+          <div><strong id="completed-count">0</strong><span>Completed</span></div>
+          <div><strong id="failed-count">0</strong><span>Errors</span></div>
+          <p id="last-poll">Waiting for first poll</p>
+        </div>
+        <div class="workflow-details">
+          <div><h3>Retrying</h3><ul id="retrying-workflows"></ul></div>
+          <div><h3>Needs attention</h3><ul id="error-workflows"></ul></div>
+        </div>
+      </section>
+
+      <section class="signal-panel" id="lights" aria-label="Traffic light controls"></section>
+
+      <footer class="status-bar" aria-live="polite">
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <span id="status">Connecting to the Pi…</span>
+      </footer>
+    </main>
+  </body>
+</html>

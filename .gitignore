@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.claude/settings.local.json
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.temporal/
+.venv/
+__pycache__/
+!uv.lock
+.traffic-light-clear-at
+.traffic-light-clear-at.tmp
